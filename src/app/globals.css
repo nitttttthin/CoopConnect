@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-paper: #FAF8F3;
+  --color-parchment: #F3EEE3;
+  --color-cream: #FFFEFA;
+  --color-ink: #0F172A;
+  --color-ink-soft: #334155;
+  --color-sepia: #78716C;
+  --color-amber-ledger: #D97706;
+  --color-emerald-bank: #059669;
+  --color-margin-red: #B91C1C;
+  --color-stamp-blue: #1E3A8A;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-hand: "Kalam", "Segoe Print", "Bradley Hand", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #FAF8F3;
+  color: #0F172A;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(rgba(120, 113, 108, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(217, 119, 6, 0.03) 1px, transparent 0);
+  background-size: 24px 24px, 36px 36px;
+  background-position: 0 0, 12px 18px;
+}
+
+/* Tactile vintage ledger paper texture */
+.ledger-paper {
+  background-color: #FBF6E9;
+  background-image:
+    linear-gradient(to right, transparent 60px, rgba(185, 28, 28, 0.28) 60px, rgba(185, 28, 28, 0.28) 61.5px, transparent 61.5px, transparent 65px, rgba(185, 28, 28, 0.2) 65px, rgba(185, 28, 28, 0.2) 66px, transparent 66px),
+    radial-gradient(circle at 20% 25%, rgba(217, 119, 6, 0.045), transparent 45%),
+    radial-gradient(circle at 80% 75%, rgba(120, 53, 15, 0.05), transparent 50%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0%, rgba(245, 232, 200, 0.25) 100%);
+  box-shadow:
+    0 20px 50px -20px rgba(15, 23, 42, 0.22),
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    inset 18px 0 28px -18px rgba(120, 53, 15, 0.22);
+}
+
+/* Ledger stitch spine */
+.ledger-spine {
+  background: repeating-linear-gradient(
+    to bottom,
+    #3E2723 0px,
+    #3E2723 14px,
+    #5D4037 14px,
+    #5D4037 22px,
+    #D4AF37 22px,
+    #D4AF37 24px,
+    #5D4037 24px,
+    #5D4037 46px
+  );
+  box-shadow: inset -4px 0 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle SVG noise overlay for authentic cotton feel */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Ruled notebook line */
+.ruled-row {
+  border-bottom: 1px solid rgba(59, 130, 246, 0.22);
+}
+
+/* Ink smudge effect for anomaly rows */
+.ink-smudge {
+  background: radial-gradient(ellipse at center, rgba(30, 58, 138, 0.26) 0%, rgba(30, 58, 138, 0.08) 55%, transparent 80%);
+  filter: blur(1.2px);
+}
+
+/* Rubber stamp aesthetic */
+.rubber-stamp {
+  border: 2px solid currentColor;
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.92) 60%, rgba(0, 0, 0, 0.55) 100%);
+  opacity: 0.72;
+  letter-spacing: 0.14em;
+}
+
+/* Thermal receipt sawtooth edge */
+.receipt-bottom {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% 94%,
+    97% 100%, 94% 94%, 91% 100%, 88% 94%, 85% 100%, 82% 94%, 79% 100%,
+    76% 94%, 73% 100%, 70% 94%, 67% 100%, 64% 94%, 61% 100%, 58% 94%,
+    55% 100%, 52% 94%, 49% 100%, 46% 94%, 43% 100%, 40% 94%, 37% 100%,
+    34% 94%, 31% 100%, 28% 94%, 25% 100%, 22% 94%, 19% 100%, 16% 94%,
+    13% 100%, 10% 94%, 7% 100%, 4% 94%, 0% 100%
+  );
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.45);
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .printable-receipt,
+  .printable-receipt * {
+    visibility: visible;
+  }
+  .printable-receipt {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+}
