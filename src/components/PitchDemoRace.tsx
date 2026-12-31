@@ -92,14 +92,13 @@ export default function PitchDemoRace({
       {/* Floating Pitch Demo Toggle Pill */}
       <motion.button
         type="button"
-        whileHover={{ scale: 1.04 }}
+        whileHover={{ scale: 1.03 }}
         whileTap={{ scale: 0.96 }}
         onClick={onToggle}
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full border-2 border-amber-300/80 bg-slate-900 px-5 py-3 text-xs font-bold uppercase tracking-wider text-amber-100 shadow-[0_18px_38px_-10px_rgba(15,23,42,0.55)] transition hover:bg-slate-800 print:hidden"
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full bg-slate-900 px-4 py-2.5 text-xs font-semibold text-amber-100 shadow-lg transition hover:bg-slate-800 print:hidden"
       >
-        <span className="flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping" />
-        <Timer className="h-4 w-4 text-amber-300" />
-        {isOpen ? "Close Pitch Race" : "Start 10-Sec Pitch Demo"}
+        <Timer className="h-3.5 w-3.5 text-amber-300" />
+        {isOpen ? "Close Race" : "10s Demo Race"}
       </motion.button>
 
       {/* Side-by-Side Live Race Overlay */}

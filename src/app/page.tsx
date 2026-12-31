@@ -5,9 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import {
   Landmark,
   RotateCcw,
-  Sparkles,
   HeartHandshake,
-  ShieldCheck,
   BookOpen,
 } from "lucide-react";
 import {
@@ -17,7 +15,6 @@ import {
   PacketJourney,
 } from "@/lib/types";
 import {
-  formatINR,
   generateMockUTR,
   getInitialState,
 } from "@/lib/seedData";
@@ -380,36 +377,23 @@ export default function CoopConnectPage() {
 
   return (
     <div className="min-h-screen bg-[#FAF8F3] text-slate-900">
-      {/* Top Tactile Desk Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-stone-300/75 bg-[#FAF8F3]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          {/* Brand Masthead */}
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/50 bg-slate-900 text-amber-200 shadow-sm">
-              <Landmark className="h-5 w-5" />
+      {/* Minimal Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-[#FAF8F3]/90 backdrop-blur-md">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-900 text-amber-200">
+              <Landmark className="h-4 w-4" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h1 className="font-serif text-xl font-bold tracking-tight text-slate-900 leading-none">
-                  CoopConnect
-                </h1>
-                <span className="hidden sm:inline-flex items-center gap-1 rounded-full border border-emerald-600/25 bg-emerald-50 px-2 py-0.5 font-mono text-[9.5px] font-bold uppercase tracking-wider text-emerald-800">
-                  <ShieldCheck className="h-2.5 w-2.5" />
-                  CoopPay Plug
-                </span>
-              </div>
-              <p className="mt-0.5 font-mono text-[10px] text-stone-500">
-                Shree Basaveshwara PACS · Mandya · Senior Express Desk
-              </p>
-            </div>
+            <h1 className="font-serif text-xl font-bold tracking-tight text-slate-900 leading-none">
+              CoopConnect
+            </h1>
           </div>
 
-          {/* Center Mode Switcher Pill */}
-          <div className="flex items-center rounded-2xl border border-stone-300/90 bg-[#F3EEE3] p-1 shadow-inner">
+          <div className="flex items-center rounded-full border border-stone-200 bg-white p-1 shadow-xs">
             <button
               type="button"
               onClick={() => setMode("desk")}
-              className={`relative flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-bold transition ${
+              className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 mode === "desk" ? "text-amber-100" : "text-stone-600 hover:text-slate-900"
               }`}
             >
@@ -417,7 +401,7 @@ export default function CoopConnectPage() {
                 <motion.span
                   layoutId="mode-pill"
                   transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                  className="absolute inset-0 rounded-xl bg-slate-900 shadow-sm"
+                  className="absolute inset-0 rounded-full bg-slate-900"
                 />
               )}
               <BookOpen className="relative z-10 h-3.5 w-3.5" />
@@ -427,7 +411,7 @@ export default function CoopConnectPage() {
             <button
               type="button"
               onClick={() => setMode("senior")}
-              className={`relative flex items-center gap-1.5 rounded-xl px-4 py-1.5 text-xs font-bold transition ${
+              className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 mode === "senior" ? "text-white" : "text-stone-600 hover:text-slate-900"
               }`}
             >
@@ -435,7 +419,7 @@ export default function CoopConnectPage() {
                 <motion.span
                   layoutId="mode-pill"
                   transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                  className="absolute inset-0 rounded-xl bg-emerald-600 shadow-sm"
+                  className="absolute inset-0 rounded-full bg-emerald-600"
                 />
               )}
               <HeartHandshake className="relative z-10 h-3.5 w-3.5" />
@@ -443,58 +427,38 @@ export default function CoopConnectPage() {
             </button>
           </div>
 
-          {/* Right Utilities */}
-          <div className="flex items-center gap-2.5">
-            <div className="hidden lg:flex items-center gap-1.5 rounded-xl border border-emerald-600/20 bg-emerald-50/80 px-3 py-1.5 text-xs">
-              <Sparkles className="h-3.5 w-3.5 text-emerald-600" />
-              <span className="text-stone-600">Settled:</span>
-              <strong className="font-mono text-emerald-800 tabular-nums">
-                {formatINR(totalSettledToday)}
-              </strong>
-            </div>
-            <button
-              type="button"
-              onClick={handleResetDemo}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-stone-600 shadow-xs transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700"
-              title="Reset localStorage demo data"
-            >
-              <RotateCcw className="h-3 w-3" />
-              <span className="hidden sm:inline">Reset Demo</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={handleResetDemo}
+            className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-stone-500 transition hover:bg-stone-200/60 hover:text-slate-900"
+            title="Reset demo data"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Reset</span>
+          </button>
         </div>
       </header>
 
       {/* Main Content Stage */}
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-7">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
         <AnimatePresence mode="wait">
           {mode === "desk" ? (
             <motion.div
               key="desk-view"
-              initial={{ opacity: 0, y: 8 }}
+              initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
+              exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.2 }}
-              className="flex flex-col gap-6 pb-20"
+              className="flex flex-col gap-7 pb-20"
             >
-              {/* Hero Whisper Banner */}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900">
-                    The Tactile &ldquo;Paper-to-Digital&rdquo; Magic Desk
-                  </h2>
-                  <p className="mt-1 text-sm text-stone-600 max-w-2xl">
-                    Built for India&apos;s 98,000+ village cooperative banks (PACS). Scan handwritten bahi-khata ledgers, capture entries by voice, and settle directly through Axis Bank with zero fund custody.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setMode("senior")}
-                  className="inline-flex items-center gap-2 rounded-2xl border-2 border-emerald-600/30 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-900 shadow-xs transition hover:border-emerald-600 hover:bg-emerald-100"
-                >
-                  <HeartHandshake className="h-4 w-4 text-emerald-700" />
-                  Launch Senior Express Counter →
-                </button>
+              {/* Clean One-Line Intro */}
+              <div>
+                <h2 className="font-serif text-3xl font-semibold tracking-tight text-slate-900">
+                  Paper to Digital, in Seconds.
+                </h2>
+                <p className="mt-1 text-sm text-stone-600">
+                  Scan handwritten village ledgers, speak entries, and settle directly via Axis Bank.
+                </p>
               </div>
 
               {/* Signature Feature 3: Live 3-Node Waiter & Kitchen Highway */}
