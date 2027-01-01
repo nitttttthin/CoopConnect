@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CoopConnect — Tactile Paper-to-Digital Magic Desk for PACS",
+  title: "CoopConnect — Easy Banking for Every Village",
   description:
-    "Interactive pitch prototype powered by CoopPay Plug & Senior Express Desk. Transforming rural Indian cooperative bank paper ledgers into instant Axis Bank RBI-settled digital transactions.",
+    "Rural cooperative banking infrastructure powered by CoopPay Plug and Senior Express Desk — bringing fast UPI payments, digital ledgers, and dignified senior banking to Indian villages.",
 };
 
 export default function RootLayout({
@@ -22,11 +22,12 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Kalam:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased selection:bg-amber-200 selection:text-slate-900">
+      <body>
+        <div className="grain-overlay" aria-hidden="true" />
         {children}
       </body>
     </html>
